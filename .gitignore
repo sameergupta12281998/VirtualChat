@@ -1,0 +1,13 @@
+# Java / Maven
+backend/target/
+*.class
+
+# Node
+mediasoup-service/node_modules/
+
+# IDE / OS
+.vscode/
+.DS_Store
+
+# Runtime
+*.log

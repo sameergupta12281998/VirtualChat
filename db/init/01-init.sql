@@ -1,0 +1,1 @@
+-- Database initialized by POSTGRES_DB env var

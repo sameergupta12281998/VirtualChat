@@ -1,0 +1,90 @@
+services:
+  api-gateway:
+    build:
+      context: ./api-gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8088:80"
+    depends_on:
+      - backend
+      - mediasoup
+    networks:
+      - virtualchat-net
+
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    environment:
+      SERVER_PORT: 8080
+    depends_on:
+      - postgres
+      - redis
+      - mediasoup
+    ports:
+      - "8080:8080"
+    networks:
+      - virtualchat-net
+
+  mediasoup:
+    build:
+      context: ./mediasoup-service
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "3000:3000"
+      - "40000-40100:40000-40100/udp"
+      - "40000-40100:40000-40100/tcp"
+    networks:
+      - virtualchat-net
+
+  coturn:
+    build:
+      context: ./coturn
+      dockerfile: Dockerfile
+    env_file:
+      - .env
+    ports:
+      - "3478:3478/tcp"
+      - "3478:3478/udp"
+    networks:
+      - virtualchat-net
+
+  redis:
+    build:
+      context: ./redis
+      dockerfile: Dockerfile
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - virtualchat-net
+
+  postgres:
+    build:
+      context: .
+      dockerfile: ./postgres/Dockerfile
+    env_file:
+      - .env
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    ports:
+      - "55432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - virtualchat-net
+
+volumes:
+  postgres_data:
+  redis_data:
+
+networks:
+  virtualchat-net:
+    driver: bridge

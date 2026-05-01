@@ -1,0 +1,40 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: virtualchat-backend
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://postgres:5432/virtualchat}
+    username: ${SPRING_DATASOURCE_USERNAME:virtualchat}
+    password: ${SPRING_DATASOURCE_PASSWORD:virtualchat}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:redis}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+
+security:
+  jwt:
+    secret: ${JWT_SECRET:VGhpc0lzQVN1ZmZpY2llbnRseUxvbmdCYXNlNjRTZWNyZXRLZXlGb3JWSXJ0dWFsQ2hhdA==}
+    access-expiration-ms: ${JWT_ACCESS_EXPIRATION_MS:900000}
+    refresh-expiration-ms: ${JWT_REFRESH_EXPIRATION_MS:604800000}
+
+media:
+  mediasoup:
+    base-url: ${MEDIASOUP_BASE_URL:http://mediasoup:3000}
+  ice:
+    stun-url: ${ICE_STUN_URL:stun:coturn:3478}
+    turn-url: ${ICE_TURN_URL:turn:coturn:3478}
+    turn-username: ${TURN_USERNAME:virtualchat}
+    turn-password: ${TURN_PASSWORD:virtualchat-secret}
+
+logging:
+  level:
+    com.virtualchat: INFO
